@@ -1,0 +1,42 @@
+name: Build ORBIT Linux Bridge
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Fabric mod (Java 21)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source archive
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Extract project
+        run: unzip -q OrbitLinuxBridge-0.4.0-github-ready.zip
+
+      - name: Build mod
+        working-directory: OrbitLinuxBridge
+        run: |
+          sed -i "s/net.fabricmc.fabric-loom' version '1.14-SNAPSHOT'/net.fabricmc.fabric-loom-remap' version '1.17.21'/" build.gradle
+          chmod +x ./gradlew
+          ./gradlew --no-daemon build
+
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORBIT-Linux-Bridge-0.4.0
+          path: OrbitLinuxBridge/build/libs/OrbitLinuxBridge-1.21.11-0.4.0.jar
+          if-no-files-found: error
+          retention-days: 14
