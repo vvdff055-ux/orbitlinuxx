@@ -25,6 +25,12 @@ jobs:
       - name: Extract project
         run: unzip -q OrbitLinuxBridge-0.4.0-github-ready.zip
 
+      - name: Apply source fixes
+        working-directory: OrbitLinuxBridge
+        run: |
+          cp -R ../build-fixes/src/main/java/. src/main/java/
+          cp -R ../build-fixes/src/main/resources/. src/main/resources/
+
       - name: Build mod
         working-directory: OrbitLinuxBridge
         run: |

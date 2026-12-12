@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "com.orbit.linuxbridge",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ScreenAccessor"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

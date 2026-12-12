@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "orbitlinuxbridge",
+  "version": "${version}",
+  "name": "Orbit Linux Bridge",
+  "description": "A client-side in-game launcher and terminal for a local WSL Linux environment.",
+  "authors": ["ORBIT AI"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.orbit.linuxbridge.OrbitLinuxBridge"] },
+  "mixins": ["orbitlinuxbridge.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}
