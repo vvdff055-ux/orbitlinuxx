@@ -21,7 +21,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
 
       - name: Extract project
         run: unzip -q OrbitLinuxBridge-0.4.0-github-ready.zip
